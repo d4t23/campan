@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WafuteHub Authentication</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    input {
+      margin-bottom: 15px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    button {
+      padding: 10px;
+      background: #007bff;
+      border: none;
+      color: white;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    .message {
+      text-align: center;
+      margin-top: 10px;
+      color: red;
+    }
+
+    .toggle-link {
+      text-align: center;
+      margin-top: 15px;
+      color: #007bff;
+      cursor: pointer;
+    }
+
+    .toggle-link:hover {
+      text-decoration: underline;
+    }
+      /* Mobile Responsiveness */
+  @media (max-width: 768px) {
+      .container{
+        margin: 0;
+        height: 40vh;
+      }
+}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2 id="form-title">Register</h2>
+    <form id="auth-form">
+      <input type="email" id="email" placeholder="Email" required />
+      <input type="password" id="password" placeholder="Password" required />
+      <button type="submit" id="submit-btn">Register</button>
+    </form>
+    <p class="message" id="message"></p>
+    <p class="toggle-link" id="toggle-link">Already have an account? Login</p>
+  </div>
+
+  <!-- Firebase Configuration and Script -->
+  <script type="module">
+    // Import Firebase SDK
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.17.1/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/9.17.1/firebase-auth.js";
+
+    // Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyBLf_zLTdnjRoyPFXpvmjioTaT3SU1Gae8",
+      authDomain: "wafute-32a69.firebaseapp.com",
+      projectId: "wafute-32a69",
+      storageBucket: "wafute-32a69.firebasestorage.app",
+      messagingSenderId: "675411801611",
+      appId: "G-KBMBB5XWN7"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    // DOM elements
+    const form = document.getElementById("auth-form");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const messageElement = document.getElementById("message");
+    const toggleLink = document.getElementById("toggle-link");
+    const formTitle = document.getElementById("form-title");
+    const submitButton = document.getElementById("submit-btn");
+
+    // State to track login or register mode
+    let isLoginMode = false;
+
+    // Toggle between login and register mode
+    toggleLink.addEventListener("click", toggleForm);
+
+    function toggleForm() {
+      isLoginMode = !isLoginMode;
+      formTitle.textContent = isLoginMode ? "Login" : "Register";
+      submitButton.textContent = isLoginMode ? "Login" : "Register";
+      toggleLink.textContent = isLoginMode
+        ? "Don't have an account? Register"
+        : "Already have an account? Login";
+      messageElement.textContent = ""; // Clear any messages
+    }
+
+    // Handle form submission
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault(); // Prevent page refresh
+      const email = emailInput.value;
+      const password = passwordInput.value;
+
+      try {
+        if (isLoginMode) {
+          // Login logic
+          await signInWithEmailAndPassword(auth, email, password);
+          messageElement.style.color = "green";
+          messageElement.textContent = "Login successful!";
+          // Redirect to homepage after successful login
+          setTimeout(() => {
+            window.location.href = "forum.html"; // Replace with your homepage URL
+          }, 1000);
+        } else {
+          // Register logic
+          await createUserWithEmailAndPassword(auth, email, password);
+          messageElement.style.color = "green";
+          messageElement.textContent = "Registration successful!";
+          // Automatically switch to login mode
+          setTimeout(() => {
+            toggleForm(); // Switch to login form
+          }, 1000);
+        }
+      } catch (error) {
+        messageElement.style.color = "red";
+        messageElement.textContent = error.message;
+      }
+    });
+  </script>
+</body>
+</html>

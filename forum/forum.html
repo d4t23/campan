@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wafute Forum</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            flex-direction: column; /* Stack the sidebar and main content vertically */
+        }
+
+        /* Sidebar Styling (Left Section) */
+        .sidebar {
+            width: 250px;
+            background-color: #f9f9f9;
+            padding: 20px;
+            box-shadow: 2px 0px 5px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            overflow-y: auto; /* Make sidebar scrollable */
+        }
+
+        .sidebar .founder,
+        .sidebar .user-list {
+            margin-bottom: 20px;
+        }
+
+        /* Founder Section */
+        .sidebar .founder {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .sidebar .founder img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-bottom: 10px;
+        }
+
+        .sidebar .founder h4 {
+            color: #007bff;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        /* User Profile Section */
+        .sidebar .user-profile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .sidebar .user-profile img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-bottom: 10px;
+        }
+
+        .sidebar .user-profile span {
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        /* Main Content Styling (Right Section) */
+        #main-content {
+            margin-left: 270px; /* Adjusted for sidebar width */
+            width: calc(110% - 270px);
+            padding: 20px;
+            overflow-y: auto;
+            flex-grow: 1; /* Allow content to take up remaining space */
+        }
+
+        /* Heading Section */
+        #main-content header {
+            padding-top: 20px;
+            text-align: center;
+            padding: 20px 0;
+        }
+        input[type=text]{
+            width: 40%;
+        }
+         header{
+            background-color: green;
+            color: white;
+         }
+        /* Post Styling */
+        .post {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+        }
+
+        .post-header img {
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            margin-right: 10px;
+        }
+
+        .username {
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        .post-content {
+            margin-top: 10px;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .reply-button {
+            background-color: #007bff;
+            color: white;
+            padding: 5px 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .reply-button:hover {
+            background-color: #0056b3;
+        }
+
+        .replies {
+            margin-left: 30px;
+            margin-top: 10px;
+        }
+
+        .reply {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #f1f1f1;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+
+        .reply .username {
+            color: #28a745;
+        }
+
+        .reply-form {
+            display: none;
+            margin-top: 10px;
+        }
+
+        .reply-form textarea {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            font-size: 14px;
+            resize: vertical;
+        }
+
+        .reply-form button {
+            background-color: #007bff;
+            color: white;
+            padding: 6px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .reply-form button:hover {
+            background-color: #0056b3;
+        }
+
+        /* New Post Form */
+        .new-post-form {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+
+        .new-post-form textarea {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            font-size: 14px;
+        }
+
+        .new-post-form button {
+            background-color: #28a745;
+            color: white;
+            padding: 6px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .new-post-form button:hover {
+            background-color: #218838;
+        }
+
+        /* Profile Form */
+        .profile-form {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-form input, .profile-form button {
+            width: 95%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+
+        .profile-form button {
+            background-color: #28a745;
+            color: white;
+            cursor: pointer;
+        }
+
+        .profile-form button:hover {
+            background-color: #218838;
+        }
+        @media (max-width: 768px){
+        .main-content{
+            display: none;
+        }
+        .founder{
+            display: none;
+        }
+        .sidebar{
+            align-items: center;
+            position: fixed;
+            text-align: center;
+            width: 95%;
+        }
+        .sidebar .profile-form{
+            align-items: center;
+            text-align: center;
+            width: 80%;
+            height: 50%;
+   
+       
+        }
+
+            
+        }
+
+
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <!-- Founder Information Section -->
+        <div class="founder">
+            <img src="https://via.placeholder.com/80" alt="Founder Picture">
+            <h4>Founder: ASHRAF LIJUN</h4>
+            <h4>CO-founder:DAVID TELEMKA</h4>
+            <h4>CO-founder:DANIEL PHANTOM</h4>
+            <p>Wafute Forum is a place for knowledge sharing and discussions.</p>
+        </div>
+
+        <!-- User Profile Section -->
+        <div class="user-profile">
+            <img id="profile-pic" src="https://via.placeholder.com/60" alt="User Profile Picture">
+            <span id="username">Guest</span>
+            <span id="user-status" class="inactive">(Inactive)</span>
+        </div>
+
+        <div class="profile-form">
+            <h4>Set Your Profile</h4>
+            <input type="text" id="profile-username" placeholder="Enter your username" />
+            <input type="file" id="profile-pic-upload" accept="image/*" />
+            <button onclick="saveProfile()">Save Profile</button>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <header>
+            <h1>Wafute Forum</h1>
+        </header>
+
+        <div class="new-post-form">
+            <h3>Create a New Post</h3>
+            <textarea id="new-post-content" placeholder="Write your new post..."></textarea>
+            <button onclick="addPost()">Post</button>
+        </div>
+
+        <div id="posts-container"></div>
+    </div>
+
+
+    <script>
+        let currentUsername = "Guest"; // Default username if not set
+        let currentProfilePic = "https://via.placeholder.com/60"; // Default profile picture
+
+        // Function to save the user's profile
+        function saveProfile() {
+            const username = document.getElementById("profile-username").value;
+            const profilePic = document.getElementById("profile-pic-upload").files[0];
+            const profilePicURL = profilePic ? URL.createObjectURL(profilePic) : "https://via.placeholder.com/60"; // Default image if none is uploaded
+
+            if (username) {
+                // Update profile globally
+                currentUsername = username;
+                currentProfilePic = profilePicURL;
+
+                // Update the sidebar with the user's profile info
+                document.getElementById("username").textContent = username;
+                document.getElementById("profile-pic").src = profilePicURL;
+                document.getElementById("user-status").textContent = "(Active)";
+                document.getElementById("user-status").classList.remove("inactive");
+                document.getElementById("user-status").classList.add("active");
+
+                // Hide profile form after saving
+                document.querySelector(".profile-form").style.display = "none";
+            } else {
+                alert("Please enter a username.");
+            }
+        }
+
+        // Function to add a post
+        function addPost() {
+            const postContent = document.getElementById("new-post-content").value;
+            if (postContent.trim() === "") return; // Don't post empty messages
+
+            const postContainer = document.createElement("div");
+            postContainer.classList.add("post");
+
+            const postHeader = document.createElement("div");
+            postHeader.classList.add("post-header");
+
+            const postImage = document.createElement("img");
+            postImage.src = currentProfilePic; // Use the saved profile pic
+            postImage.alt = currentUsername; // Use the saved username
+
+            const postUsername = document.createElement("span");
+            postUsername.textContent = currentUsername; // Use the saved username
+
+            postHeader.appendChild(postImage);
+            postHeader.appendChild(postUsername);
+
+            const postContentElement = document.createElement("div");
+            postContentElement.classList.add("post-content");
+            postContentElement.textContent = postContent;
+
+            const replyButton = document.createElement("button");
+            replyButton.classList.add("reply-button");
+            replyButton.textContent = "Reply";
+            replyButton.onclick = function() {
+                const replyForm = postContainer.querySelector(".reply-form");
+                replyForm.style.display = replyForm.style.display === "block" ? "none" : "block";
+            };
+
+            const replyForm = document.createElement("div");
+            replyForm.classList.add("reply-form");
+            replyForm.innerHTML = `
+                <textarea placeholder="Write your reply..."></textarea>
+                <button onclick="addReply(event)">Reply</button>
+            `;
+
+            const repliesContainer = document.createElement("div");
+            repliesContainer.classList.add("replies");
+
+            postContainer.appendChild(postHeader);
+            postContainer.appendChild(postContentElement);
+            postContainer.appendChild(replyButton);
+            postContainer.appendChild(replyForm);
+            postContainer.appendChild(repliesContainer);
+
+            // Add the new post to the posts container
+            document.getElementById("posts-container").appendChild(postContainer);
+            document.getElementById("new-post-content").value = ""; // Clear textarea
+        }
+
+        // Function to add a reply to a post
+        function addReply(event) {
+            const replyText = event.target.previousElementSibling.value;
+            if (replyText.trim() === "") return; // Don't post empty replies
+
+            const replyContainer = document.createElement("div");
+            replyContainer.classList.add("reply");
+
+            const replyHeader = document.createElement("div");
+            replyHeader.classList.add("username");
+            replyHeader.textContent = "User 2"; // Update with dynamic username later
+
+            const replyContent = document.createElement("div");
+            replyContent.classList.add("content");
+            replyContent.textContent = replyText;
+
+            replyContainer.appendChild(replyHeader);
+            replyContainer.appendChild(replyContent);
+
+            // Append the reply to the post
+            event.target.closest(".post").querySelector(".replies").appendChild(replyContainer);
+
+            // Clear the reply form
+            event.target.previousElementSibling.value = "";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+.menu-icon {
+    font-size: 2em;
+    cursor: pointer;
+    position: absolute;
+    top: 20px;
+    left: 20px;
+}
+
+.menu {
+    position: fixed;
+    left: -250px; /* Hide menu off-screen initially */
+    top: 0;
+    width: 250px;
+    height: 100%;
+    background-color: #333;
+    color: white;
+    transition: left 0.3s ease;
+    padding-top: 60px; /* Adjust based on your icon's position */
+}
+
+.logo {
+    text-align: center;
+}
+
+.nav-menu {
+    list-style: none;
+    padding: 0;
+}
+
+.nav-menu li {
+    padding: 10px 20px;
+}
+
+.nav-menu li a {
+    color: white;
+    text-decoration: none;
+    display: flex;
+}
+
+.nav-menu li a:hover {
+    background-color: #575757;
+}
+/*body contect*/
+header { 
+background-color: #4CAF50; 
+color: white; 
+padding: 1em; 
+text-align: center; 
+} header .logo p {
+     margin: 0.5em 0; 
+    } section { 
+        padding: 2em; 
+    } section h2 { 
+        font-size: 1.5em; 
+        margin-bottom: 1em; 
+    } section p { 
+        line-height: 1.6; 
+    } #history, #founder { 
+        background-color: #f4f4f4; 
+        margin: 1em 0; 
+        padding: 2em; 
+        border-radius: 8px; 
+    } footer { 
+        background-color: #333; 
+        color: white; 
+        text-align: center; 
+        padding: 1em 0; 
+        position: fixed; 
+        width: 100%; bottom: 0;
+    }
+
+    /* register styles*/
+
+    #register{
+        text-align: center;
+        justify-content: center;
+        
+    }

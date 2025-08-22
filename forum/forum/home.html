@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Wafute Forum - Empowering Youth through Technology">
+  <title>Wafute Forum | Empowering Youth in Technology</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header Section -->
+  <header>
+    <div class="logo">
+      <h1>Wafute Forum</h1>
+      <p>Empowering the Youth Generation through Technology</p>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="../../forum/index.html">Home</a></li>
+        <li><a href="#forum">Forum</a></li>
+        <li><a href="#post-form">Register</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <h2>Welcome to Wafute Forum!</h2>
+      <p>Join us to discuss technology, learn new skills, and grow your career.</p>
+      <a href="#post-form"><button id="join-button">Join the Discussion</button></a>
+    </section>
+
+    <!-- Forum Discussion Section -->
+    <section id="forum" class="forum">
+      <h2>Latest Discussions</h2>
+      <div class="discussion-posts">
+        <div class="post">
+          <h3>Coding for Beginners: Where to Start?</h3>
+          <p>Discussion on how to start learning coding and programming languages for beginners.</p>
+          <button onclick="openPost('coding')">Previews</button>
+        </div>
+        <div class="post">
+          <h3>AI and the Future of Work</h3>
+          <p>How AI is changing the job market and what skills to focus on.</p>
+          <a href="#post-form"><button onclick="openPost('ai-future')">Preview</button></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Post Form Section -->
+    <section id="post-form">
+      <h2>Inorder to enter a New Post Please Register</h2>
+      <a href="../../forum/login.html"><button type="submit" id="submitPostButton">Join the forun</button><a>
+      <form id="postForm">
+        <label for="postTitle">Post Title:</label>
+        <input type="text" id="postTitle" name="title" required>
+        
+        <label for="postContent">Post Content:</label>
+        <textarea id="postContent" name="content" required></textarea>
+
+        <button type="submit" id="submitPostButton">Submit Post</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Footer Section -->
+  <footer>
+    <p>&copy; 2024 Wafute Forum. All Rights Reserved.</p>
+    <p><a href="#privacy-policy">Privacy Policy</a> | <a href="#terms">Terms of Service</a></p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Simulate post submission to a server
+document.getElementById('postForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  // Get values from the form
+  const title = document.getElementById('postTitle').value;
+  const content = document.getElementById('postContent').value;
+
+  // Create a post object
+  const postData = {
+    title: title,
+    content: content,
+    date: new Date().toISOString()
+  };
+
+  // Simulate sending the post data to a server using fetch (replace URL with actual server endpoint)
+  fetch('https://yourserver.com/api/posts', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(postData)
+  })
+  .then(response => response.json())
+  .then(data => {
+    console.log('Post submitted successfully:', data);
+    alert(`Post titled "${data.title}" has been submitted successfully!`);
+
+    // Clear the form
+    document.getElementById('postForm').reset();
+
+    // Optionally, you could display the new post in the forum without refreshing the page
+    displayNewPost(data);
+  })
+  .catch((error) => {
+    console.error('Error submitting post:', error);
+    alert('Error submitting post. Please try again later.');
+  });
+});
+
+// Function to display the new post in the forum (without page reload)
+function displayNewPost(post) {
+  const postContainer = document.createElement('div');
+  postContainer.classList.add('post');
+  
+  postContainer.innerHTML = `
+    <h3>${post.title}</h3>
+    <p>${post.content}</p>
+    <button onclick="openPost('${post.title}')">Join Discussion</button>
+  `;
+
+  document.querySelector('.discussion-posts').prepend(postContainer);
+}
+
+// Open discussion functionality (just a placeholder for now)
+function openPost(topic) {
+  alert(`Opening discussion on: ${topic}`);
+}
+
+  </script>
+</body>
+</html>

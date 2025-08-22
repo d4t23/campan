@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://unpkg.com/boxicons@2.1.4/dist/boxicons.js"></script>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <title>Wafute Forum - Home</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <h1>Wafute Forum</h1>
+            <p>Connecting minds, empowering youth.</p>
+        </div>
+        <nav>
+            <span class="menu-icon"><i class='bx bx-menu'></i></span> 
+            <div class="menu"> 
+                <div class="logo"> 
+                    <h1>Wafute Forum</h1> 
+                </div> 
+                <ul class="nav-menu"> 
+                    <li><a href="index.html">Home</a></li> 
+                    <li><a href="forum.html">Discussion</a></li> 
+                    <li><a href="about.html">About</a></li> 
+                    <li><a href="contact.html">Contact</a></li> 
+                    <li><a href="register.html">Register</a></li> 
+                    <li><a href="login.html">Login</a></li> 
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- History Section -->
+    <section id="history">
+        <h2>History of Wafute Forum</h2>
+        <p>
+            Wafute Forum was founded in 2024 with the goal of creating a space for young minds to share ideas, experiences, and inspire each other. The name "Wafute" is derived from a combination of words meaning "to elevate" and "unity," reflecting our mission to lift up communities through collaboration and empowerment.
+        </p>
+    </section>
+
+    <!-- Founder Section -->
+    <section id="founder">
+        <h2>The Founder</h2>
+        <p>
+            Wafute Forum was founded by <b>[Ashraf Lijuni]</b>, Co-founder <b>[David Telemka]</b>, and Co-founder <b>[Daniel Phantom]</b>, passionate individuals who believe in the power of community-driven growth. With a background in technology, education, and community building, they established Wafute Forum to create a platform where young people could come together to discuss issues, share ideas, and develop solutions for a better future.
+        </p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Wafute Forum. All Rights Reserved.</p>
+    </footer>
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
+        // TODO: Add SDKs for Firebase products that you want to use
+        // https://firebase.google.com/docs/web/setup#available-libraries
+      
+        // Your web app's Firebase configuration
+        // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+        const firebaseConfig = {
+          apiKey: "AIzaSyDJpxLSzbldP5qS7zE3AcRX583E0zbYti8",
+          authDomain: "wafute-forum.firebaseapp.com",
+          projectId: "wafute-forum",
+          storageBucket: "wafute-forum.firebasestorage.app",
+          messagingSenderId: "408392352244",
+          appId: "1:408392352244:web:33443d50b5dc0c0f09f9a1",
+          measurementId: "G-TTTDXMN1JW"
+        };
+      
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+      </script>
+<script src="app.js"></script>
+</body>
+</html>
+
